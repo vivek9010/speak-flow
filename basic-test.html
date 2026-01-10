@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speakflow Translator Simple Demo</title>
+  </head>
+  <body>
+    <h1>Speakflow Translator Demo</h1>
+    <textarea
+      id="inputText"
+      rows="4"
+      cols="50"
+      placeholder="Enter English text"
+    ></textarea>
+    <br />
+    <button id="translateBtn">Translate to Hindi</button>
+    <p id="output"></p>
+
+    <!-- Load axios from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <!-- Load your bundled SpeakflowTranslator UMD build here -->
+    <script src="./speakflow-translator.umd.js"></script>
+
+    <script>
+      const translator = new SpeakflowTranslator({
+        provider: "google",
+        googleApiKey: "YOUR-GOOGLE-API-KEY-HERE",
+        enableContext: false,
+      });
+
+      document
+        .getElementById("translateBtn")
+        .addEventListener("click", async () => {
+          const text = document.getElementById("inputText").value;
+          if (!text.trim()) return;
+          const res = await translator.translate(text, "hi");
+          document.getElementById("output").innerText = res.translatedText;
+        });
+    </script>
+  </body>
+</html>
